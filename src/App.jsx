@@ -30,6 +30,7 @@ function App() {
       id: Date.now(),
       title: taskTitle,
       priority: taskPriority,
+      completed: false,
     };
 
     setTask([...task, newTask]);
@@ -39,6 +40,16 @@ function App() {
 
   const deleteTask = (id) => {
     const updatedTasks = task.filter((t) => t.id !== id);
+    setTask(updatedTasks);
+  };
+
+  const toggleTask = (id) => {
+    const updatedTasks = task.map((t) =>
+      t.id === id
+        ? { ...t, completed: !t.completed }
+        : t
+    );
+
     setTask(updatedTasks);
   };
 
@@ -127,7 +138,14 @@ function App() {
 
                 <div className="task-info">
 
-                  <h3>{t.title}</h3>
+                  <h3
+                    style={{
+                      textDecoration: t.completed ? "line-through" : "none",
+                      opacity: t.completed ? 0.6 : 1,
+                    }}
+                  >
+                    {t.title}
+                  </h3>
 
                   <span className={`priority ${t.priority.toLowerCase()}`}>
                     {t.priority}
@@ -135,12 +153,23 @@ function App() {
 
                 </div>
 
-                <button
-                  className="delete-btn"
-                  onClick={() => deleteTask(t.id)}
-                >
-                  🗑 Remove
-                </button>
+                <div className="task-actions">
+
+                  <button
+                    className={t.completed ? "completed-btn" : "pending-btn"}
+                    onClick={() => toggleTask(t.id)}
+                  >
+                    {t.completed ? "✅ Completed" : "⏳ Pending"}
+                  </button>
+
+                  <button
+                    className="delete-btn"
+                    onClick={() => deleteTask(t.id)}
+                  >
+                    🗑 Remove
+                  </button>
+
+                </div>
 
               </div>
 

@@ -1,4 +1,4 @@
-* {
+*{
   margin: 0;
   padding: 0;
   box-sizing: border-box;
@@ -286,4 +286,39 @@ body {
   .card p {
     font-size: 26px;
   }
+}
+.task-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.pending-btn {
+  background: #d4a017;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+.pending-btn:hover {
+  background: #b98b0f;
+}
+
+.completed-btn {
+  background: #4f8a5b;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+.completed-btn:hover {
+  background: #3f6f48;
 }
